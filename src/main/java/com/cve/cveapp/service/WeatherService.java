@@ -21,9 +21,7 @@ public class WeatherService {
     @Autowired
     private WeatherRepository repository;
 
-    // ================================
-    // LOAD CSV ON STARTUP
-    // ================================
+    
     @PostConstruct
     public void loadCsvData() {
         try {
@@ -41,7 +39,7 @@ public class WeatherService {
                             new InputStreamReader(resource.getInputStream()));
 
             String line;
-            br.readLine(); // skip header
+            br.readLine(); 
 
             DateTimeFormatter formatter =
                     DateTimeFormatter.ofPattern("yyyyMMdd");
@@ -88,9 +86,7 @@ public class WeatherService {
         }
     }
 
-    // ================================
-    // GET ALL
-    // ================================
+    
     public List<WeatherResponseDTO> getAllWeather() {
 
         return repository.findAll().stream()
@@ -103,9 +99,7 @@ public class WeatherService {
                 .toList();
     }
 
-    // ================================
-    // GET BY DATE
-    // ================================
+  
     public List<WeatherResponseDTO> getWeatherByDate(LocalDate date) {
 
         return repository.findByDate(date).stream()
@@ -118,9 +112,7 @@ public class WeatherService {
                 .toList();
     }
 
-    // ================================
-    // GET BY MONTH
-    // ================================
+    
     public List<WeatherResponseDTO> getWeatherByMonth(int month) {
 
         return repository.findAll().stream()
@@ -135,9 +127,7 @@ public class WeatherService {
                 .toList();
     }
 
-    // ================================
-    // MONTHLY STATS
-    // ================================
+    
     public List<TemperatureStatusDTO> getMonthlyStats(int year) {
 
         List<WeatherData> allData = repository.findAll();
